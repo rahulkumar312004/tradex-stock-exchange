@@ -5,6 +5,9 @@ spring:
     url: jdbc:postgresql://${TRADEX_DB_HOST:localhost}:${TRADEX_DB_PORT:5432}/${TRADEX_DB_NAME:tradex}
     username: ${TRADEX_DB_USER:tradex_user}
     password: ${TRADEX_DB_PASSWORD:tradex_dev_pass}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
   jpa:
     open-in-view: false
     hibernate:
@@ -13,6 +16,12 @@ spring:
       hibernate:
         jdbc:
           time_zone: UTC
+
+tradex:
+  jwt:
+    secret: ${TRADEX_JWT_SECRET:tradex-local-dev-only-jwt-secret-key-change-in-prod-32bytes}
+    issuer: tradex-api
+    expiration-minutes: 60
 
 management:
   endpoints:
