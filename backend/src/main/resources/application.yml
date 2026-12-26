@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: tradex-backend
+  datasource:
+    url: jdbc:postgresql://${TRADEX_DB_HOST:localhost}:${TRADEX_DB_PORT:5432}/${TRADEX_DB_NAME:tradex}
+    username: ${TRADEX_DB_USER:tradex_user}
+    password: ${TRADEX_DB_PASSWORD:tradex_dev_pass}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+server:
+  port: ${SERVER_PORT:8080}

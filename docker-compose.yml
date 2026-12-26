@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tradex-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${TRADEX_DB_NAME:-tradex}
+      POSTGRES_USER: ${TRADEX_DB_USER:-tradex_user}
+      POSTGRES_PASSWORD: ${TRADEX_DB_PASSWORD:-tradex_dev_pass}
+      TZ: UTC
+    ports:
+      - "${TRADEX_DB_PORT:-5432}:5432"
+    volumes:
+      - tradex_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${TRADEX_DB_USER:-tradex_user} -d ${TRADEX_DB_NAME:-tradex}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  tradex_pgdata:
